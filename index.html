@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Amplitude Assessment Demo</title>
+
+    <!-- AMPLITUDE TRACKING SCRIPT -->
+    <script type="text/javascript">
+        (function(e,t){var n=e.amplitude||{_q:[],_iq:{}};
+        var r=t.createElement("script");r.type="text/javascript";
+        r.async=true;r.src="https://cdn.amplitude.com/libs/amplitude-8.17.0-min.gz.js";
+        r.onload=function(){e.amplitude.runQueuedFunctions||console.log("[Amplitude] Error: runQueuedFunctions not found")};
+        var i=t.getElementsByTagName("script")[0];i.parentNode.insertBefore(r,i);
+        function s(e,t){e.prototype[t]=function(){this._q.push([t].concat(Array.prototype.slice.call(arguments,0)));return this}}
+        var o=function(){this._q=[];return this};
+        var a=["add","append","clearAll","prepend","set","setOnce","unset"];
+        for(var u=0;u<a.length;u++){s(o,a[u])}n.Identify=o;
+        var c=function(){this._q=[];return this};
+        var l=["setProductId","setQuantity","setPrice","setRevenue","setRevenueType","setEventProperties"];
+        for(var p=0;p<l.length;p++){s(c,l[p])}n.Revenue=c;
+        var d=["init","logEvent","setUserId","setUserProperties","setOptOut","setVersionName","setDomain","setDeviceId","enableTracking","setGroup","logRevenue","identify"];
+        function v(e){function t(t){e[t]=function(){e._q.push([t].concat(Array.prototype.slice.call(arguments,0)));return e}}for(var n=0;n<d.length;n++){t(d[n])}}
+        v(n);e.amplitude=n})(window,document);
+
+        /* ⭐ Your real API key ⭐ */
+        amplitude.init("ddae5da4dd3ae1e97efbee902b047208");
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 80px;
+        }
+        button {
+            padding: 14px 28px;
+            margin: 12px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Welcome to My Amplitude Demo</h1>
+    <p>This page is built for the ScaleWox assessment.</p>
+
+    <!-- CTA BUTTONS WITH EVENT TRACKING -->
+    <button onclick="amplitude.track('cta_sign_up_clicked')">
+        Sign Up
+    </button>
+
+    <button onclick="amplitude.track('cta_request_demo_clicked')">
+        Request Demo
+    </button>
+
+</body>
+</html>
